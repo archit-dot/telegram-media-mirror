@@ -48,12 +48,14 @@ Automatically mirrors supported media from linked Telegram groups or channels to
 |---------|-------------|
 | `/start` | Start the bot |
 | `/help` | Show help |
-| `/link` | Select source group |
+| `/link` | Select source group (or `/link <source_id> <dest_id>`) |
 | `/finishlink` | Link destination group |
-| `/unlink` | Select source to unlink |
+| `/unlink` | Select source to unlink (or `/unlink <source_id> <dest_id>`) |
 | `/finishunlink` | Remove mirror |
 | `/list` | Show all linked groups |
-| `/status` | Bot status |
+| `/status` | Bot status, watermark & auto-tag state |
+| `/watermark` | Toggle or set watermark (`/watermark on|off|<text>`) |
+| `/autotag` | Toggle or set extra tags (`/autotag on|off|clear|<tags>`) |
 
 ---
 
@@ -129,7 +131,13 @@ Edit `.env`
 ```env
 BOT_TOKEN=YOUR_BOT_TOKEN
 OWNER_ID=YOUR_TELEGRAM_ID
+MIRROR_MODE=auto
 ```
+
+### Large Files (Up to 2 GB / 4 GB)
+
+- `MIRROR_MODE=auto` (default) mirrors media server-side using Telegram `file_id`, bypassing the 20 MB download / 50 MB upload Bot API limit with zero disk usage.
+- If you explicitly need physical download/re-upload for files over 20 MB (`MIRROR_MODE=reupload`), run a local `telegram-bot-api` server and set `LOCAL_BOT_API_URL=http://localhost:8081` in `.env` (raises physical transfer limits to 2,000 MB).
 
 Run the bot
 

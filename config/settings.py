@@ -80,9 +80,69 @@ MAX_RETRIES = int(
 RATE_LIMIT_PER_MINUTE = int(
     os.getenv(
         "RATE_LIMIT_PER_MINUTE",
-        "80",
+        "60",
     )
 )
+
+# --------------------------------------------------
+# Mirroring & Large File Support
+# --------------------------------------------------
+
+# "auto" (recommended), "direct", or "reupload"
+MIRROR_MODE = os.getenv(
+    "MIRROR_MODE",
+    "auto",
+).strip().lower()
+
+if MIRROR_MODE not in {"auto", "direct", "reupload"}:
+    MIRROR_MODE = "auto"
+
+LOCAL_BOT_API_URL = os.getenv(
+    "LOCAL_BOT_API_URL",
+    "",
+).strip()
+
+LOCAL_BOT_API_IS_LOCAL = (
+    os.getenv("LOCAL_BOT_API_IS_LOCAL", "false")
+    .strip()
+    .lower()
+    in {"1", "true", "yes", "on"}
+)
+
+REQUEST_TIMEOUT = int(
+    os.getenv(
+        "REQUEST_TIMEOUT",
+        "300",
+    )
+)
+
+# --------------------------------------------------
+# Watermark & Auto-Tag Defaults
+# --------------------------------------------------
+
+WATERMARK_ENABLED = (
+    os.getenv("WATERMARK_ENABLED", "false")
+    .strip()
+    .lower()
+    in {"1", "true", "yes", "on"}
+)
+
+WATERMARK_TEXT = os.getenv(
+    "WATERMARK_TEXT",
+    "Mirrored from {source}",
+).strip()
+
+AUTOTAG_ENABLED = (
+    os.getenv("AUTOTAG_ENABLED", "false")
+    .strip()
+    .lower()
+    in {"1", "true", "yes", "on"}
+)
+
+AUTOTAG_CUSTOM_TAGS = os.getenv(
+    "AUTOTAG_CUSTOM_TAGS",
+    "",
+).strip()
 
 # --------------------------------------------------
 # Ensure Required Directories Exist
